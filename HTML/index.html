@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="UniTask – Manage your university projects and assignments in one place." />
+  <title>UniTask – Student Project Manager</title>
+  <link rel="stylesheet" href="../CSS/style.css" />
+</head>
+<body>
+
+  <!-- ══ HEADER ══ -->
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo" aria-label="UniTask Home">
+        <div class="logo-mark" aria-hidden="true">U</div>
+        <span class="logo-text">Uni<span>Task</span></span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <button class="hamburger" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <ul id="navMenu" role="list">
+          <li><a href="index.html" class="active" aria-current="page">Dashboard</a></li>
+          <li><a href="tasks.html">Projects</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+          <li><a href="contact-us.html">Contact</a></li>
+          <li><a href="tasks.html" class="nav-cta btn">+ New Task</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ══ MAIN ══ -->
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-badge" aria-label="App tag">
+        <span>&#9733;</span> Student Project Manager
+      </div>
+      <h1 id="hero-title">
+        Organize your<br /><em>academic journey</em>
+      </h1>
+      <p>
+        Track every subject, project, and task — all in one elegant workspace
+        designed for university students.
+      </p>
+      <div class="hero-actions">
+        <a href="tasks.html" class="btn btn-primary">
+          <span>&#9998;</span> Open Kanban Board
+        </a>
+        <a href="contact-us.html" class="btn btn-secondary">
+          Get in Touch
+        </a>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section aria-label="Summary statistics">
+      <div class="stats-grid">
+        <article class="stat-card gold fade-in">
+          <div class="stat-icon" aria-hidden="true">&#128218;</div>
+          <div class="stat-value" id="statSubjects">0</div>
+          <div class="stat-label">Subjects</div>
+        </article>
+        <article class="stat-card teal fade-in">
+          <div class="stat-icon" aria-hidden="true">&#128196;</div>
+          <div class="stat-value" id="statProjects">0</div>
+          <div class="stat-label">Projects</div>
+        </article>
+        <article class="stat-card rose fade-in">
+          <div class="stat-icon" aria-hidden="true">&#9201;</div>
+          <div class="stat-value" id="statOverdue">0</div>
+          <div class="stat-label">Overdue</div>
+        </article>
+        <article class="stat-card blue fade-in">
+          <div class="stat-icon" aria-hidden="true">&#10003;</div>
+          <div class="stat-value" id="statDone">0</div>
+          <div class="stat-label">Completed Tasks</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- OVERDUE ALERTS -->
+    <section aria-label="Overdue projects" id="overdueSection">
+      <div class="section-line">
+        <h2 class="section-title">&#9888; Overdue Projects</h2>
+      </div>
+      <div id="overdueList"></div>
+    </section>
+
+    <!-- SUBJECTS -->
+    <section aria-labelledby="subjects-heading">
+      <div class="section-header">
+        <div class="section-line" style="flex:1; margin-bottom:0;">
+          <h2 class="section-title" id="subjects-heading">My Subjects</h2>
+        </div>
+        <button class="btn btn-primary btn-sm" id="addSubjectBtn" style="margin-left:1rem;">
+          + Add Subject
+        </button>
+      </div>
+
+      <div class="subjects-grid" id="subjectsGrid" aria-live="polite">
+        <div class="empty-state fade-in" id="emptySubjects">
+          <div class="empty-state-icon" aria-hidden="true">&#128218;</div>
+          <p>No subjects yet. Add your first subject above.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPCOMING DEADLINES SIDEBAR-STYLE -->
+    <section aria-labelledby="upcoming-heading" style="margin-top:3rem;">
+      <div class="section-line">
+        <h2 class="section-title" id="upcoming-heading">&#128197; Upcoming Deadlines</h2>
+      </div>
+      <div id="upcomingList">
+        <p style="color:var(--text-muted); font-size:0.88rem;">No upcoming deadlines.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-copy">
+        &copy; 2025 <strong>UniTask</strong> &mdash; Built for CCSW321 Web Development
+      </p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Dashboard</a>
+        <a href="tasks.html">Projects</a>
+        <a href="about-us.html">About Us</a>
+        <a href="contact-us.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ══ MODAL: Add Subject ══ -->
+  <div class="modal-overlay" id="subjectModal" role="dialog" aria-modal="true" aria-labelledby="subjectModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="subjectModalTitle">Add New Subject</h3>
+        <button class="modal-close" id="closeSubjectModal" aria-label="Close dialog">&times;</button>
+      </div>
+      <form id="addSubjectForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="subjectName">Subject Name *</label>
+          <input type="text" id="subjectName" class="form-input"
+            placeholder="e.g. Web Development"
+            maxlength="80" required autocomplete="off" />
+          <span class="form-error" id="subjectNameErr">Please enter a subject name (max 80 chars).</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="subjectCode">Course Code *</label>
+          <input type="text" id="subjectCode" class="form-input"
+            placeholder="e.g. CCSW321"
+            maxlength="12" required
+            pattern="[A-Za-z0-9]{3,12}"
+            autocomplete="off" />
+          <span class="form-error" id="subjectCodeErr">Enter a valid code (letters/numbers, 3-12 chars).</span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="subjectIcon">Icon (emoji)</label>
+            <input type="text" id="subjectIcon" class="form-input"
+              placeholder="📚" maxlength="2" value="📚" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="subjectCredits">Credit Hours</label>
+            <input type="number" id="subjectCredits" class="form-input"
+              placeholder="3" min="1" max="6" value="3" />
+          </div>
+        </div>
+        <div style="display:flex; gap:0.8rem; justify-content:flex-end; margin-top:1.5rem;">
+          <button type="button" class="btn btn-secondary" id="cancelSubjectModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Subject</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══ TOAST CONTAINER ══ -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../JS/app.js"></script>
+  <script src="../JS/index.js"></script>
+</body>
+</html>

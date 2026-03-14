@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="UniTask – Manage your tasks with Kanban view." />
+  <title>UniTask – Projects &amp; Kanban</title>
+  <link rel="stylesheet" href="../CSS/style.css" />
+  <style>
+    .filter-bar {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      align-items: center;
+    }
+    .filter-bar .form-select {
+      max-width: 180px;
+    }
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .project-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: all var(--transition);
+      flex-wrap: wrap;
+    }
+    .project-item:hover {
+      border-color: var(--border-light);
+    }
+    .project-item-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex: 1;
+      min-width: 0;
+    }
+    .project-name {
+      font-weight: 500;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .project-deadline {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .project-deadline.overdue { color: var(--accent-rose); font-weight: 500; }
+    .project-progress-mini {
+      width: 80px;
+      flex-shrink: 0;
+    }
+    .progress-pct {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      text-align: right;
+      margin-bottom: 3px;
+    }
+    .project-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .kanban-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .add-task-inline {
+      border: 1.5px dashed var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      transition: all var(--transition);
+      margin-top: 0.5rem;
+    }
+    .add-task-inline:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      background: rgba(201,168,76,0.04);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo" aria-label="UniTask Home">
+        <div class="logo-mark" aria-hidden="true">U</div>
+        <span class="logo-text">Uni<span>Task</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <button class="hamburger" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <ul id="navMenu" role="list">
+          <li><a href="index.html">Dashboard</a></li>
+          <li><a href="tasks.html" class="active" aria-current="page">Projects</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+          <li><a href="contact-us.html">Contact</a></li>
+          <li><a href="tasks.html" class="nav-cta btn">+ New Task</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PROJECTS SECTION -->
+    <section aria-labelledby="projects-heading">
+      <div class="section-header">
+        <h1 id="projects-heading" style="font-family:'Playfair Display',serif; font-size:2rem; font-weight:600;">
+          Projects
+        </h1>
+        <button class="btn btn-primary btn-sm" id="addProjectBtn">+ Add Project</button>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="filter-bar" role="search" aria-label="Filter projects">
+        <select class="form-select" id="filterSubject" aria-label="Filter by subject" style="max-width:200px;">
+          <option value="">All Subjects</option>
+        </select>
+        <select class="form-select" id="filterStatus" aria-label="Filter by status" style="max-width:160px;">
+          <option value="">All Status</option>
+          <option value="active">Active</option>
+          <option value="overdue">Overdue</option>
+          <option value="done">Completed</option>
+        </select>
+        <input type="search" id="searchProjects" class="form-input"
+          placeholder="Search projects…"
+          aria-label="Search projects"
+          style="max-width:220px;" />
+      </div>
+
+      <div class="project-list" id="projectList" aria-live="polite">
+        <div class="empty-state fade-in" id="emptyProjects">
+          <div class="empty-state-icon" aria-hidden="true">&#128196;</div>
+          <p>No projects yet. Add a subject first, then create a project.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KANBAN BOARD -->
+    <section aria-labelledby="kanban-heading" style="margin-top:2rem;">
+      <div class="section-line" style="margin-bottom:1rem;">
+        <h2 class="section-title" id="kanban-heading">&#9632; Kanban Board</h2>
+      </div>
+
+      <!-- Project selector for Kanban -->
+      <div style="margin-bottom:1.2rem;">
+        <label class="form-label" for="kanbanProject">Viewing project:</label>
+        <select class="form-select" id="kanbanProject" aria-label="Select project for kanban" style="max-width:280px;">
+          <option value="">— Select a project —</option>
+        </select>
+      </div>
+
+      <div class="kanban-board" id="kanbanBoard" aria-label="Kanban task board">
+
+        <!-- TO DO -->
+        <div class="kanban-col" id="col-todo"
+             data-status="todo"
+             aria-label="To Do column"
+             ondragover="event.preventDefault(); handleDragOver(this)"
+             ondragleave="handleDragLeave(this)"
+             ondrop="handleDrop(event, 'todo')">
+          <div class="kanban-col-header">
+            <div class="kanban-col-title">
+              <span class="kanban-dot dot-todo" aria-hidden="true"></span>
+              To Do
+            </div>
+            <span class="kanban-count" id="count-todo" aria-label="0 tasks">0</span>
+          </div>
+          <div class="kanban-cards" id="cards-todo" role="list" aria-label="To Do tasks"></div>
+          <div class="add-task-inline" id="addTodoBtn" role="button" tabindex="0"
+               aria-label="Add task to To Do"
+               onclick="openAddTaskModal('todo')"
+               onkeydown="if(event.key==='Enter') openAddTaskModal('todo')">
+            + Add task
+          </div>
+        </div>
+
+        <!-- IN PROGRESS -->
+        <div class="kanban-col" id="col-doing"
+             data-status="doing"
+             aria-label="In Progress column"
+             ondragover="event.preventDefault(); handleDragOver(this)"
+             ondragleave="handleDragLeave(this)"
+             ondrop="handleDrop(event, 'doing')">
+          <div class="kanban-col-header">
+            <div class="kanban-col-title">
+              <span class="kanban-dot dot-doing" aria-hidden="true"></span>
+              In Progress
+            </div>
+            <span class="kanban-count" id="count-doing" aria-label="0 tasks">0</span>
+          </div>
+          <div class="kanban-cards" id="cards-doing" role="list" aria-label="In Progress tasks"></div>
+          <div class="add-task-inline" role="button" tabindex="0"
+               aria-label="Add task to In Progress"
+               onclick="openAddTaskModal('doing')"
+               onkeydown="if(event.key==='Enter') openAddTaskModal('doing')">
+            + Add task
+          </div>
+        </div>
+
+        <!-- DONE -->
+        <div class="kanban-col" id="col-done"
+             data-status="done"
+             aria-label="Done column"
+             ondragover="event.preventDefault(); handleDragOver(this)"
+             ondragleave="handleDragLeave(this)"
+             ondrop="handleDrop(event, 'done')">
+          <div class="kanban-col-header">
+            <div class="kanban-col-title">
+              <span class="kanban-dot dot-done" aria-hidden="true"></span>
+              Done
+            </div>
+            <span class="kanban-count" id="count-done" aria-label="0 tasks">0</span>
+          </div>
+          <div class="kanban-cards" id="cards-done" role="list" aria-label="Done tasks"></div>
+          <div class="add-task-inline" role="button" tabindex="0"
+               aria-label="Add task to Done"
+               onclick="openAddTaskModal('done')"
+               onkeydown="if(event.key==='Enter') openAddTaskModal('done')">
+            + Add task
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-copy">&copy; 2025 <strong>UniTask</strong> &mdash; CCSW321 Web Development</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Dashboard</a>
+        <a href="tasks.html">Projects</a>
+        <a href="about-us.html">About Us</a>
+        <a href="contact-us.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- MODAL: Add Project -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="projectModalTitle">Add New Project</h3>
+        <button class="modal-close" id="closeProjectModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="addProjectForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="projectName">Project Name *</label>
+          <input type="text" id="projectName" class="form-input"
+            placeholder="e.g. First Website"
+            maxlength="100" required autocomplete="off" />
+          <span class="form-error" id="projectNameErr">Project name is required (max 100 chars).</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="projectSubject">Subject *</label>
+          <select id="projectSubject" class="form-select" required>
+            <option value="">— Select subject —</option>
+          </select>
+          <span class="form-error" id="projectSubjectErr">Please select a subject.</span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="projectDeadline">Deadline *</label>
+            <input type="date" id="projectDeadline" class="form-input" required />
+            <span class="form-error" id="projectDeadlineErr">Please set a deadline.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="projectWeight">Grade Weight (%)</label>
+            <input type="number" id="projectWeight" class="form-input"
+              placeholder="20" min="0" max="100" value="20" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="projectDesc">Description</label>
+          <textarea id="projectDesc" class="form-textarea"
+            placeholder="Brief description of this project…"
+            maxlength="300"></textarea>
+        </div>
+        <div style="display:flex; gap:0.8rem; justify-content:flex-end; margin-top:1.5rem;">
+          <button type="button" class="btn btn-secondary" id="cancelProjectModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Task -->
+  <div class="modal-overlay" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="taskModalTitle">Add New Task</h3>
+        <button class="modal-close" id="closeTaskModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="addTaskForm" novalidate>
+        <input type="hidden" id="taskStatusHidden" value="todo" />
+        <div class="form-group">
+          <label class="form-label" for="taskTitle">Task Title *</label>
+          <input type="text" id="taskTitle" class="form-input"
+            placeholder="e.g. Build contact form"
+            maxlength="120" required autocomplete="off" />
+          <span class="form-error" id="taskTitleErr">Task title is required (max 120 chars).</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="taskProject">Project *</label>
+          <select id="taskProject" class="form-select" required>
+            <option value="">— Select project —</option>
+          </select>
+          <span class="form-error" id="taskProjectErr">Please select a project.</span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="taskDeadline">Due Date</label>
+            <input type="date" id="taskDeadline" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Priority</label>
+            <div class="radio-group" role="radiogroup" aria-label="Task priority">
+              <label class="radio-option">
+                <input type="radio" name="taskPriority" value="low" /> Low
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="taskPriority" value="medium" checked /> Medium
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="taskPriority" value="high" /> High
+              </label>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; gap:0.8rem; justify-content:flex-end; margin-top:1.5rem;">
+          <button type="button" class="btn btn-secondary" id="cancelTaskModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../JS/app.js"></script>
+  <script src="../JS/tasks.js"></script>
+</body>
+</html>

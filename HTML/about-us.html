@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="UniTask – Meet the team behind the project." />
+  <title>UniTask – About Us</title>
+  <link rel="stylesheet" href="../CSS/style.css" />
+  <style>
+    .team-hero {
+      padding: 4rem 0 3rem;
+      position: relative;
+    }
+    .team-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 500px; height: 250px;
+      background: radial-gradient(ellipse, rgba(62,207,178,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .team-subtitle {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin-top: 0.8rem;
+    }
+    .role-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+    .role-lead    { background: rgba(201,168,76,0.12);  color: var(--accent-gold); }
+    .role-front   { background: rgba(62,207,178,0.10);  color: var(--accent-teal); }
+    .role-back    { background: rgba(91,156,246,0.10);  color: var(--accent-blue); }
+    .role-design  { background: rgba(224,112,144,0.10); color: var(--accent-rose); }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+    .tech-tag {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 100px;
+      transition: all var(--transition);
+    }
+    .tech-tag:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .feature-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      transition: all var(--transition);
+    }
+    .feature-item:hover {
+      border-color: var(--border-light);
+      transform: translateY(-2px);
+    }
+    .feature-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .feature-name {
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+    .feature-desc {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 768px) {
+      .feature-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 576px) {
+      .feature-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo" aria-label="UniTask Home">
+        <div class="logo-mark" aria-hidden="true">U</div>
+        <span class="logo-text">Uni<span>Task</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <button class="hamburger" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <ul id="navMenu" role="list">
+          <li><a href="index.html">Dashboard</a></li>
+          <li><a href="tasks.html">Projects</a></li>
+          <li><a href="about-us.html" class="active" aria-current="page">About Us</a></li>
+          <li><a href="contact-us.html">Contact</a></li>
+          <li><a href="tasks.html" class="nav-cta btn">+ New Task</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- TEAM HERO -->
+    <section class="team-hero" aria-labelledby="about-title">
+      <div class="hero-badge"><span>&#128101;</span> Our Team</div>
+      <h1 id="about-title">Meet the <em>Developers</em></h1>
+      <p class="team-subtitle">
+        We are a team of software engineering students at the University of Jeddah,
+        passionate about building meaningful web experiences.
+      </p>
+    </section>
+
+    <!-- TEAM TABLE -->
+    <section aria-labelledby="team-table-heading">
+      <div class="section-line">
+        <h2 class="section-title" id="team-table-heading">Team Members</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table aria-describedby="team-table-heading">
+          <thead>
+            <tr>
+              <th scope="col">Member</th>
+              <th scope="col">Student ID</th>
+              <th scope="col">Role</th>
+              <th scope="col">Specialization</th>
+              <th scope="col">Contribution</th>
+              <th scope="col">Links</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="member-info">
+                  <div class="avatar" aria-hidden="true">SA</div>
+                  <div>
+                    <div style="font-weight:500;">Sara Al-Amri</div>
+                    <div style="font-size:0.78rem; color:var(--text-secondary);">Team Lead</div>
+                  </div>
+                </div>
+              </td>
+              <td><code>4420100001</code></td>
+              <td><span class="role-badge role-lead">Project Lead</span></td>
+              <td>Full Stack</td>
+              <td>Architecture &amp; Backend</td>
+              <td>
+                <a href="#" class="social-link" aria-label="Sara's GitHub">&#128279; GitHub</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="member-info">
+                  <div class="avatar" aria-hidden="true">KQ</div>
+                  <div>
+                    <div style="font-weight:500;">Khalid Al-Qahtani</div>
+                    <div style="font-size:0.78rem; color:var(--text-secondary);">Developer</div>
+                  </div>
+                </div>
+              </td>
+              <td><code>4420100002</code></td>
+              <td><span class="role-badge role-front">Frontend</span></td>
+              <td>HTML / CSS / JS</td>
+              <td>UI Design &amp; Kanban</td>
+              <td>
+                <a href="#" class="social-link" aria-label="Khalid's LinkedIn">&#128279; LinkedIn</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="member-info">
+                  <div class="avatar" aria-hidden="true">NA</div>
+                  <div>
+                    <div style="font-weight:500;">Nora Al-Harbi</div>
+                    <div style="font-size:0.78rem; color:var(--text-secondary);">Developer</div>
+                  </div>
+                </div>
+              </td>
+              <td><code>4420100003</code></td>
+              <td><span class="role-badge role-back">Backend</span></td>
+              <td>Node.js / MySQL</td>
+              <td>API &amp; Database</td>
+              <td>
+                <a href="#" class="social-link" aria-label="Nora's GitHub">&#128279; GitHub</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="member-info">
+                  <div class="avatar" aria-hidden="true">YM</div>
+                  <div>
+                    <div style="font-weight:500;">Yasser Al-Malki</div>
+                    <div style="font-size:0.78rem; color:var(--text-secondary);">Developer</div>
+                  </div>
+                </div>
+              </td>
+              <td><code>4420100004</code></td>
+              <td><span class="role-badge role-design">UI/UX</span></td>
+              <td>CSS / Design</td>
+              <td>Styling &amp; Responsiveness</td>
+              <td>
+                <a href="#" class="social-link" aria-label="Yasser's Behance">&#128279; Behance</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PROJECT OVERVIEW -->
+    <section aria-labelledby="project-overview-heading" style="margin-top:3rem;">
+      <div class="section-line">
+        <h2 class="section-title" id="project-overview-heading">About the Project</h2>
+      </div>
+      <div class="card" style="max-width:720px;">
+        <p style="color:var(--text-secondary); margin-bottom:1rem;">
+          <strong style="color:var(--text-primary);">UniTask</strong> is a student project management
+          web application built as part of the <strong style="color:var(--accent-gold);">CCSW321 – Web Development</strong>
+          course at the University of Jeddah (Second Semester, 2024-2025).
+        </p>
+        <p style="color:var(--text-secondary); margin-bottom:1.5rem;">
+          The application allows students to organize their academic workload by adding subjects,
+          creating projects per subject, and managing individual tasks using an interactive
+          Kanban board with automatic progress tracking and deadline alerts.
+        </p>
+
+        <h3 style="font-size:0.85rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--text-secondary); margin-bottom:0.8rem;">
+          Technologies Used
+        </h3>
+        <div class="tech-stack">
+          <span class="tech-tag">HTML5</span>
+          <span class="tech-tag">CSS3</span>
+          <span class="tech-tag">JavaScript ES6+</span>
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">Express.js</span>
+          <span class="tech-tag">MySQL</span>
+          <span class="tech-tag">Drag &amp; Drop API</span>
+          <span class="tech-tag">LocalStorage</span>
+          <span class="tech-tag">REST API</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section aria-labelledby="features-heading" style="margin-top:3rem;">
+      <div class="section-line">
+        <h2 class="section-title" id="features-heading">Key Features</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-item fade-in">
+          <div class="feature-icon" aria-hidden="true">&#128218;</div>
+          <div class="feature-name">Subject Management</div>
+          <div class="feature-desc">Add and organize all your university subjects in one place.</div>
+        </article>
+        <article class="feature-item fade-in">
+          <div class="feature-icon" aria-hidden="true">&#128196;</div>
+          <div class="feature-name">Project Tracking</div>
+          <div class="feature-desc">Create multiple projects per subject with deadlines and weights.</div>
+        </article>
+        <article class="feature-item fade-in">
+          <div class="feature-icon" aria-hidden="true">&#9638;</div>
+          <div class="feature-name">Kanban Board</div>
+          <div class="feature-desc">Drag-and-drop tasks between To Do, In Progress, and Done.</div>
+        </article>
+        <article class="feature-item fade-in">
+          <div class="feature-icon" aria-hidden="true">&#128200;</div>
+          <div class="feature-name">Auto Progress</div>
+          <div class="feature-desc">Completion percentage calculated automatically from task status.</div>
+        </article>
+        <article class="feature-item fade-in">
+          <div class="feature-icon" aria-hidden="true">&#9888;</div>
+          <div class="feature-name">Overdue Alerts</div>
+          <div class="feature-desc">Instantly see projects past their deadline highlighted in red.</div>
+        </article>
+        <article class="feature-item fade-in">
+          <div class="feature-icon" aria-hidden="true">&#128241;</div>
+          <div class="feature-name">Responsive Design</div>
+          <div class="feature-desc">Works perfectly on mobile, tablet, and desktop screens.</div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-copy">&copy; 2025 <strong>UniTask</strong> &mdash; CCSW321 Web Development</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Dashboard</a>
+        <a href="tasks.html">Projects</a>
+        <a href="about-us.html">About Us</a>
+        <a href="contact-us.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../JS/app.js"></script>
+</body>
+</html>
